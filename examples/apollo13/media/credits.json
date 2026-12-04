@@ -183,6 +183,28 @@
       "seconds": 5
     },
     {
+      "id": "map-houston",
+      "kind": "image",
+      "file": "media/map-houston.jpg",
+      "title": "Satellite map -97.6,27.6 to -92.6,33.2 (BlueMarble_NextGeneration)",
+      "author": "NASA Earth Observatory / NASA EOSDIS GIBS",
+      "creditShort": "NASA",
+      "license": "Public domain",
+      "licenseUrl": "https://earthdata.nasa.gov/engage/open-data-services-and-software/data-and-information-policy",
+      "source": "https://www.earthdata.nasa.gov/data/tools/gibs",
+      "provider": "NASA GIBS",
+      "bbox": [
+        -97.6,
+        27.6,
+        -92.6,
+        33.2
+      ],
+      "layer": "BlueMarble_NextGeneration",
+      "w": 1577,
+      "h": 2048,
+      "fetched": "2026-12-04"
+    },
+    {
       "id": "earth-8k",
       "kind": "image",
       "file": "media/earth-8k.jpg",

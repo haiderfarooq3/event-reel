@@ -3,6 +3,7 @@ const { scenes, split, THREE, wide } = window.ER;
 const W = (a, b) => (wide ? b : a); // 9:16 value, 16:9 value
 
 // extra cuts inside long lines
+split('hook', 'from', 1, 'hook_far');
 split('hook', 'after', 1, 'hook_x');
 split('date', 'Apollo', 1, 'date_path');
 split('chore', 'stir', 1, 'chore_room');
@@ -33,10 +34,16 @@ scenes.hook = (S) => {
   const { inner, center } = stack(S, { yaw: 35, dir });
   ventFrom(S, inner, { count: 700, size: 1.35 });
   S.cam.frame({ center, radius: 11, dir: [0.75, 0.3, 0.6], dirTo: dir, fill: 1.2, fillTo: 1.45, ease: 'out' });
-  S.pill({ label: 'Dist', value: 200000, conv: 'mi>km', round2: 1000, color: 'cyan', at: 'miles' });
   S.sfx('hiss', { at: 0.1, dur: 4, gain: 0.3 });
 };
-scenes.hook_x = (S) => { // x-ray: the trouble is inside the service module
+scenes.hook_far = (S) => { // far behind the ship: a speck and its venting cloud, Earth small ahead
+  S.look('space', SUN);
+  S.earth({ radius: 120, at: [W(-25, -60), W(-40, -20), -1500], face: [-95, 10], spin: 0.3 });
+  const v = S.vehicle('stack', { at: [0, 0, 0], face: 200, pitch: -10 }); v.group.updateMatrixWorld(true);
+  ventFrom(S, v.parts.inner, { count: 600, size: 1.4, speed: 5 });
+  S.cam.move({ from: { pos: W([10, 6, 60], [16, 5, 52]), look: W([-4, -2, -200], [-10, -2, -200]), fov: 36 }, to: { pos: W([8, 5, 46], [13, 4, 40]), look: W([-4, -2, -200], [-10, -2, -200]), fov: 36 } });
+  S.pill({ label: 'Dist', keys: [[0, 0], [S.end('miles'), 200000]], conv: 'mi>km', round: 1000, round2: 1000, color: 'cyan' });
+};scenes.hook_x = (S) => { // x-ray: the trouble is inside the service module
   S.look('studio');
   const v = S.vehicle('csm', { at: [0, 3.4, 0], face: 150, inside: true }); v.group.updateMatrixWorld(true);
   S.xray(v, { color: '#ffe0d6', keep: [v.parts.inside], edgeOpacity: 0.2 });
@@ -71,21 +78,18 @@ scenes.date_path = (S) => {
 };
 
 // 3. chore: Mission Control in Houston at night, then inside
-scenes.chore = (S) => {
-  // a low campus of flat-roofed buildings at night (the 1970 space center was a campus, not downtown towers)
-  S.look('night', { exposure: 1.3, top: '#0b1733', horizon: '#33456a' });
-  S.city({ size: [900, 900], style: 'us', styleOverride: { floors: [1, 3], foot: [22, 44], walls: ['#cfc8b8', '#bdb6a6', '#d8d2c4', '#c4bcad'], roof: '#5f5d58', gap: 10 }, block: 90, street: 18, density: 0.5, seed: 9, night: 0.3, clear: [[0, 0, 70]], trees: 520, groundColor: '#2e3a2c' });
-  S.building({ at: [0, 0, 0], w: 70, d: 28, h: 13, style: 'us', color: '#e3ddd0', night: 0.9 });
-  S.building({ at: [-48, 0, -6], w: 26, d: 40, h: 16, style: 'us', color: '#d9d3c6', night: 0.15 });
-  for (const x of [-30, -10, 10, 30]) { const l = new THREE.PointLight('#ffcf8a', 500, 60, 2); l.position.set(x, 7, 30); S.scene.add(l); }
-  S.label('Mission Control', { on: [0, 16, 0], sub: 'Houston, Texas', at: 0.2, lift: 0.06 });
-  S.cam.frame({ center: [-8, 6, 0], radius: 70, dir: [0.42, 0.55, 1], dirTo: [0.3, 0.45, 1], fill: 1.0, fillTo: 1.3 });
-};
-scenes.chore_room = (S) => {
-  S.look('interior', { exposure: 0.95, sunI: 0.25, hemi: ['#9fb0c8', '#1c1c1c', 0.6] });
+scenes.chore = (S) => { // a satellite flyover of the Texas coast down to Mission Control (NASA Blue Marble via GIBS)
+  S.look('space', { stars: false });
+  const M = S.map({ bbox: [-97.6, 27.6, -92.6, 33.2], image: 'map-houston', width: 120, brighten: 1.45, saturate: 1.15, contrast: 1.08, pins: [{ at: [-95.09, 29.56], color: '#ffd34d' }] });
+  S.label('Houston', { on: M.xy(-95.37, 29.76, 0.3), at: 0.15, size: W(0.034, 0.03) });
+  S.label('Mission Control', { on: M.xy(-95.09, 29.56, 0.3), at: 'asks', color: '#ffd34d', dx: W(0.06, 0.04), size: W(0.032, 0.028) });
+  const a = M.view(-95.4, 29.3, W(85, 60), 46, -14), b = M.view(-95.15, 29.55, W(52, 38), 40, -6);
+  S.cam.move({ from: { pos: a.pos, look: a.look, fov: 40 }, to: { pos: b.pos, look: b.look, fov: 40 }, ease: 'inOut' });
+};scenes.chore_room = (S) => {
+  S.look('interior', { exposure: 1.1, sunI: 0.5, sun: [0.1, 0.6, -0.8], hemi: ['#c8d4e6', '#202020', 1.0] });
   const R = S.controlRoom({ rows: 4, perRow: 6, seed: 1, lights: false });
   S.envIntensity = 0.25;
-  S.cam.move({ from: { pos: W([1.2, 4.6, 7.6], [2.2, 4.6, 8.2]), look: [0, 3.6, -13], fov: W(50, 44) }, to: { pos: W([0.6, 4.3, 6.2], [1.2, 4.4, 6.8]), look: [0, 3.8, -13], fov: W(50, 44) } });
+  S.cam.move({ from: { pos: W([1.4, 4.5, 9.0], [2.4, 4.4, 9.4]), look: [0, 2.7, -10], fov: W(52, 46) }, to: { pos: W([0.8, 4.2, 7.6], [1.4, 4.1, 8.0]), look: [0, 2.9, -10], fov: W(52, 46) } });
   S.bloom(0.55, 0.5, 0.82);
   S.sfx('quindar', { at: 0.05, gain: 0.5 });
 };
@@ -229,7 +233,7 @@ scenes.co2_shape = (S) => {
   const port = S.core.mesh(new THREE.CylinderGeometry(0.8, 0.8, 1.2, 48, 1, true), S.core.mat({ color: '#b7bcc1', metal: 0.8, rough: 0.35, side: THREE.DoubleSide })); port.position.set(0, -1.2, 0); S.scene.add(port);
   const rim = S.core.mesh(new THREE.TorusGeometry(0.8, 0.06, 12, 64), S.core.mat({ color: '#e6e8ea', metal: 0.9, rough: 0.2 })); rim.rotation.x = Math.PI / 2; rim.position.set(0, -0.6, 0); S.scene.add(rim);
   S.label('Square filter', { on: () => sq.position.clone().add(new THREE.Vector3(0, 1.0, 0)), pin: false, at: 0.1, size: W(0.032, 0.028) });
-  S.label('Round socket', { on: [0, -2.2, 0], pin: false, at: 'wrong', size: W(0.032, 0.028), color: '#ffb3a8' });
+  S.label('Round socket', { on: W([0, -2.2, 0], [2.4, -1.0, 0]), pin: false, at: 'wrong', size: W(0.032, 0.028), color: '#ffb3a8' });
   S.every((t) => { const k = S.core.EASE.inOut(Math.min(1, t / (S.dur * 0.75))); sq.position.set(0, 1.6 - k * 1.25, 0); sq.rotation.y = 0.6 + k * 0.2 + (k > 0.95 ? Math.sin(t * 40) * 0.02 : 0); });
   S.ring({ at: [0, -0.58, 0], radius: 0.9, tube: 0.03, color: '#ff5a4a', from: 'wrong', pulse: 8 });
   S.cam.frame({ center: [0, 0.1, 0], radius: 2.4, dir: [0.5, 0.45, 1], dirTo: [0.4, 0.35, 1], fill: 0.85 });

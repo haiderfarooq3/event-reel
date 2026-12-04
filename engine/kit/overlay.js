@@ -137,8 +137,8 @@ export function makeOverlay(W, H, PIECE, MEDIA) {
     const ar = clamp(p.aspect ?? (im ? im.width / im.height : 1.3), 0.72, 1.6);
     let w = W * (p.w ?? (wide ? 0.4 : 0.8)); const bw = w * 0.04, bb = w * 0.15;
     let ih = (w - 2 * bw) / ar, h = ih + bw + bb;
-    const maxH = H * (wide ? 0.74 : 0.52); if (h > maxH) { const k = maxH / h; w *= k; ih *= k; h = maxH; }
-    const cx = W * (p.x ?? (wide ? 0.5 : 0.5)), cy = H * (p.y ?? (wide ? 0.43 : 0.335));
+    const maxH = H * (wide ? 0.62 : 0.52); if (h > maxH) { const k = maxH / h; w *= k; ih *= k; h = maxH; }
+    const cx = W * (p.x ?? (wide ? 0.5 : 0.5)), cy = H * (wide ? Math.min(p.y ?? 0.4, 0.4) : (p.y ?? 0.335));
     return { w, h, bw: w * 0.04, bb: w * 0.15, ih, cx, cy };
   }
   function mediaFrame(m, p, t) {
