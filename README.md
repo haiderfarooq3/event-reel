@@ -8,7 +8,7 @@ It's a free Claude Code skill. No paid APIs, no API keys, no stock footage. Ever
 
 ![shots from the example](docs/strip.jpg)
 
-Demo (90 s, made with this skill from `examples/apollo13`): "Apollo 13: how three men got home", a short clip is in [docs/demo.mp4](docs/demo.mp4).
+Demo: a 90 s Short about Apollo 13, made with this skill from `examples/apollo13`. The first 22 seconds are in [docs/demo.mp4](docs/demo.mp4).
 
 ## What you get
 
@@ -85,7 +85,7 @@ scenes.problem = (S) => { // "Houston, we've had a problem here."
 };
 ```
 
-See [SKILL.md](SKILL.md) for the whole kit, [references/breakdown.md](references/breakdown.md) for the shot-by-shot grammar of the genre, and [examples/apollo13/](examples/apollo13/) for a full 29-shot story with its claim-by-claim fact sheet.
+See [SKILL.md](SKILL.md) for the whole kit, [references/breakdown.md](references/breakdown.md) for the shot-by-shot grammar of the genre, and [examples/apollo13/](examples/apollo13/) for a full 30-shot story with its claim-by-claim fact sheet.
 
 ## Archive media: what is allowed
 
