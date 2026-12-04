@@ -10,6 +10,10 @@ It's a free Claude Code skill. No paid APIs, no API keys, no stock footage. Ever
 
 Demo: a 90 s Short about Apollo 13, made with this skill from `examples/apollo13`. The first 22 seconds are in [docs/demo.mp4](docs/demo.mp4).
 
+Demo Short: [Apollo 13](https://youtube.com/shorts/YMtO5agrfVM) (public from December 9, 2026).
+
+Write-up: https://haiderfarooq.dev/blog/event-reel-real-history-stories-in-code
+
 ## What you get
 
 - Vertical (1080x1920) and wide (1920x1080) video from the same piece, 30 fps, about -14 LUFS, with an SRT and a credits file
