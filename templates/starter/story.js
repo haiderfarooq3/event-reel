@@ -7,7 +7,7 @@ const W = (a, b) => (wide ? b : a); // 9:16 value, 16:9 value
 scenes.hook = (S) => {
   S.look('haze');
   S.city({ size: [1200, 1200], style: 'med', seed: 4 });
-  const jet = S.vehicle('jet', { engines: 4, gear: 0, livery: { name: 'Aerolinea', tail: '#1d3f78' } });
+  const jet = S.vehicle('jet', { engines: 4, gear: 0, livery: { tail: '#1d3f78', stripe: '#1d3f78', stripe2: '#3ba7c9' } });
   jet.fly({ path: [[-60, 110, 260], [0, 90, 60], [40, 82, -140]], bank: 1 });
   S.focus([0, 60, 0], 160);
   S.cam.track(jet, { offset: [-55, 6, 85], to: [-40, 2, 60], look: [0, -4, 0] });

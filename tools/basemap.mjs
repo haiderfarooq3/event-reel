@@ -25,7 +25,8 @@ const buf = Buffer.from(await r.arrayBuffer());
 if (!r.ok || !/image/.test(r.headers.get('content-type') || '')) { console.error(`GIBS said ${r.status}: ${buf.toString('utf8').slice(0, 300)}`); process.exit(1); }
 const out = path.join(media, `${name}.jpg`); fs.writeFileSync(out, buf);
 const cf = path.join(media, 'credits.json'); let C; try { C = JSON.parse(fs.readFileSync(cf, 'utf8')); } catch { C = { items: [] }; }
+const prev = C.items.find((i) => i.id === name) || {};
 C.items = C.items.filter((i) => i.id !== name);
-C.items.push({ id: name, kind: 'image', file: `media/${name}.jpg`, title: `Satellite map ${lo0},${la0} to ${lo1},${la1} (${layer})`, author: 'NASA Earth Observatory / NASA EOSDIS GIBS', creditShort: 'NASA', license: 'Public domain', licenseUrl: 'https://earthdata.nasa.gov/engage/open-data-services-and-software/data-and-information-policy', source: 'https://www.earthdata.nasa.gov/data/tools/gibs', provider: 'NASA GIBS', bbox: box, layer, w: W, h: H, fetched: new Date().toISOString().slice(0, 10) });
+C.items.push({ ...(prev.skip ? { skip: true } : {}), ...(prev.note ? { note: prev.note } : {}), id: name, kind: 'image', file: `media/${name}.jpg`, title: `Satellite map ${lo0},${la0} to ${lo1},${la1} (${layer})`, author: 'NASA Earth Observatory / NASA EOSDIS GIBS', creditShort: 'NASA', license: 'Public domain', licenseUrl: 'https://earthdata.nasa.gov/engage/open-data-services-and-software/data-and-information-policy', source: 'https://www.earthdata.nasa.gov/data/tools/gibs', provider: 'NASA GIBS', bbox: box, layer, w: W, h: H, fetched: new Date().toISOString().slice(0, 10) });
 fs.writeFileSync(cf, JSON.stringify(C, null, 1));
 console.log(`saved media/${name}.jpg (${W}x${H}, ${layer}). Use: S.map({ bbox: [${box.join(', ')}], image: '${name}' })`);
