@@ -1,0 +1,1 @@
+{ "formats": ["9:16", "16:9"], "fps": 30, "music": { "sections": [{ "at": "hook", "mood": "tension" }, { "at": "turn", "mood": "lift" }] } }

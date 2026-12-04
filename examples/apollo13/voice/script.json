@@ -1,0 +1,144 @@
+{
+ "lead": 0.3,
+ "tail": 1.6,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "How do you get three men home from 200,000 miles away, after an explosion has crippled their ship?",
+   "say": "How do you get three men home from two hundred thousand miles away, after an explosion has crippled their ship?",
+   "after": 0.45,
+   "file": "hook.wav"
+  },
+  {
+   "id": "date",
+   "text": "April 13th, 1970. Apollo 13 is two days into its trip to the Moon.",
+   "say": "April thirteenth, nineteen seventy. Apollo thirteen is two days into its trip to the Moon.",
+   "after": 0.3,
+   "file": "date.wav"
+  },
+  {
+   "id": "chore",
+   "text": "Houston asks for a routine chore: stir the oxygen tanks.",
+   "after": 0.2,
+   "file": "chore.wav"
+  },
+  {
+   "id": "flip",
+   "text": "Jack Swigert flips the switches.",
+   "after": 0.35,
+   "file": "flip.wav",
+   "say": "Jack Swygurt flips the switches."
+  },
+  {
+   "id": "bang",
+   "text": "About a minute and a half later, bang.",
+   "after": 0.5,
+   "file": "bang.wav",
+   "speed": 1.02
+  },
+  {
+   "id": "problem",
+   "text": "\"Houston, we've had a problem here.\"",
+   "say": "Houston, we've had a problem here.",
+   "after": 0.45,
+   "file": "problem.wav"
+  },
+  {
+   "id": "tank",
+   "text": "Oxygen tank two has exploded. The command ship is losing power, light and water.",
+   "after": 0.3,
+   "file": "tank.wav"
+  },
+  {
+   "id": "lander",
+   "text": "So the crew moves into the lunar lander, built for two men for two days.",
+   "after": 0.2,
+   "file": "lander.wav",
+   "speed": 1.02
+  },
+  {
+   "id": "four",
+   "text": "Now it has to keep three men alive for four.",
+   "after": 0.4,
+   "file": "four.wav",
+   "speed": 1.02
+  },
+  {
+   "id": "moon",
+   "text": "They can't turn around. They swing around the Moon and let its gravity throw them home.",
+   "after": 0.3,
+   "file": "moon.wav",
+   "speed": 1.02
+  },
+  {
+   "id": "record",
+   "text": "On the far side of the Moon they are 248,655 miles from Earth, a record that stood for 56 years.",
+   "say": "On the far side of the Moon they are two hundred forty-eight thousand, six hundred fifty-five miles from Earth, a record that stood for fifty-six years.",
+   "after": 0.4,
+   "file": "record.wav"
+  },
+  {
+   "id": "cold",
+   "text": "To save power they turn almost everything off. The cabin falls to 38 degrees.",
+   "say": "To save power they turn almost everything off. The cabin falls to thirty-eight degrees.",
+   "after": 0.3,
+   "file": "cold.wav"
+  },
+  {
+   "id": "co2",
+   "text": "Then carbon dioxide builds up. The spare filters are the wrong shape for the lander.",
+   "after": 0.2,
+   "file": "co2.wav"
+  },
+  {
+   "id": "fix",
+   "text": "Engineers in Houston make them fit with plastic bags, cardboard and tape.",
+   "after": 0.25,
+   "file": "fix.wav"
+  },
+  {
+   "id": "works",
+   "text": "It works.",
+   "after": 0.5,
+   "file": "works.wav"
+  },
+  {
+   "id": "damage",
+   "text": "Before re-entry they let the service module go and see the damage. One whole side is missing.",
+   "after": 0.4,
+   "file": "damage.wav"
+  },
+  {
+   "id": "speed",
+   "text": "They hit the air at nearly 25,000 miles an hour.",
+   "say": "They hit the air at nearly twenty-five thousand miles an hour.",
+   "after": 0.3,
+   "file": "speed.wav"
+  },
+  {
+   "id": "silent",
+   "text": "The radio goes silent for several minutes.",
+   "after": 0.6,
+   "file": "silent.wav"
+  },
+  {
+   "id": "chutes",
+   "text": "Then, three parachutes.",
+   "after": 0.4,
+   "file": "chutes.wav"
+  },
+  {
+   "id": "alive",
+   "text": "All three men are alive.",
+   "after": 0.6,
+   "file": "alive.wav"
+  },
+  {
+   "id": "end",
+   "text": "They never landed on the Moon. Jim Lovell called it a successful failure.",
+   "after": 0.2,
+   "file": "end.wav",
+   "say": "They never landed on the Moon. Jim Luh-vell called it a successful failure."
+  }
+ ]
+}

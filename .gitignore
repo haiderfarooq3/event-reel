@@ -1,0 +1,11 @@
+node_modules/
+renders/
+frames-*/
+*.wav
+*.src
+look*.png
+sheet*.png
+.DS_Store
+examples/*/media/*
+!examples/*/media/credits.json
+pieces/

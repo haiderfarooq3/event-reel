@@ -1,0 +1,10 @@
+{
+ "lead": 0.3,
+ "tail": 1.4,
+ "lines": [
+  { "id": "hook", "text": "This is the starter. Swap in your own event, one line per shot.", "after": 0.4 },
+  { "id": "gauge", "text": "Numbers go in the data pill, in both units, at 1,500 feet.", "say": "Numbers go in the data pill, in both units, at fifteen hundred feet.", "after": 0.3 },
+  { "id": "map", "text": "Maps put a name on the places that matter.", "after": 0.3 },
+  { "id": "turn", "text": "Every claim needs a primary source and two more.", "after": 0.2 }
+ ]
+}

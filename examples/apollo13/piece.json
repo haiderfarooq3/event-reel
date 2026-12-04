@@ -1,0 +1,37 @@
+{
+  "formats": [
+    "9:16",
+    "16:9"
+  ],
+  "fps": 30,
+  "earthTexture": "media/earth-8k.jpg",
+  "music": {
+    "sections": [
+      {
+        "at": "hook",
+        "mood": "tension"
+      },
+      {
+        "at": "bang",
+        "mood": "drive"
+      },
+      {
+        "at": "moon",
+        "mood": "tension"
+      },
+      {
+        "at": "speed",
+        "mood": "drive"
+      },
+      {
+        "at": "silent",
+        "mood": "drop"
+      },
+      {
+        "at": "chutes",
+        "mood": "lift"
+      }
+    ]
+  },
+  "musicDb": -12
+}
