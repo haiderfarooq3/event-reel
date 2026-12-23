@@ -41,6 +41,9 @@ function remember(file, o) {
   fs.writeFileSync(file, `${out}\n`);
 }
 
+/** Who read the script in the last speak(): { engine, voice, speed }, for a kit that does something to the takes afterwards. */
+export const spoke = {};
+
 /** Speak voice/script.json, one wav per line. Returns the exit code. phonon and kokoro are the kit's defaults: { voice, speed }; keepOwn leaves lines with your own recording alone. */
 export function speak({ piece, opt, cli, kokoroPy, kokoroEnv = process.env, phonon, kokoro, keepOwn = false }) {
   const file = path.join(piece, 'voice', 'script.json'), stop = (s, code = 2) => { console.error(s); return code; };
@@ -75,6 +78,7 @@ export function speak({ piece, opt, cli, kokoroPy, kokoroEnv = process.env, phon
   let r = run(engine);
   if (r.code && engine === 'phonon' && !flag && !only && !r.stopped) { why = 'Phonon stopped, see above'; engine = 'kokoro'; r = run('kokoro'); }   // the whole script again, never half and half
   if (r.code) { if (engine === 'kokoro' && !r.stopped) console.error('voice: Kokoro did not work here. The doctor command says what it needs'); return r.code; }
+  Object.assign(spoke, { engine, voice: r.voice, speed: r.speed });
   if (!why && (engine === 'phonon' ? !only || !S.engine : flag && !only)) remember(file, { engine, voice: r.voice, speed: r.speed });
   return 0;
 }
