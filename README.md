@@ -4,7 +4,7 @@ Give it a real event and it makes a narrated 3D video about it. It reads the pri
 
 The 3D shots are built in code: the vehicle, the place, the instruments, a cutaway, a hologram, a map. The real pictures from the time drop in as tilted prints with their credit typed on the print. A small data pill under the captions shows the number the story turns on, in both unit systems (248,655 MI | 400,171 KM).
 
-It's a free Claude Code skill. No paid APIs, no API keys, no stock footage. Everything runs on your own computer: three.js builds the shots, headless Chromium renders them, Kokoro speaks the script, whisper.cpp times every word, and ffmpeg makes the MP4. Archive search uses the free public APIs of NASA, Wikimedia Commons, the Library of Congress, the US National Archives and the Internet Archive.
+It's a free Claude Code skill. No paid APIs, no API keys, no stock footage. Everything runs on your own computer: three.js builds the shots, headless Chromium renders them, Phonon (a small voice model) speaks the script, whisper.cpp times every word, and ffmpeg makes the MP4. Archive search uses the free public APIs of NASA, Wikimedia Commons, the Library of Congress, the US National Archives and the Internet Archive.
 
 ![shots from the example](docs/strip.jpg)
 
@@ -36,14 +36,14 @@ git clone https://github.com/haiderfarooq3/event-reel ~/.claude/skills/event-ree
 cd ~/.claude/skills/event-reel
 npm install
 npx playwright install chromium
-pip install kokoro-onnx soundfile
+node bin/event-reel.mjs voice --setup
 ```
 
-Then get the model files:
+The last line installs the narrator, Phonon, once (free, about 100 MB with its model; it needs Python 3.9 or newer). Then get:
 
-- Kokoro: `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [kokoro-onnx releases](https://github.com/thewh1teagle/kokoro-onnx/releases) into `~/.cache/kokoro/models/` and `~/.cache/kokoro/voices/` (or set `KOKORO_DIR`)
 - whisper.cpp: `whisper-cli` on your PATH (or `WHISPER_CLI`) and `ggml-base.en.bin` in `~/.cache/whisper/` (or `WHISPER_MODEL`)
 - ffmpeg on your PATH
+- Optional, for the older Kokoro voices and lines that aren't in English: `pip install kokoro-onnx soundfile`, and `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [kokoro-onnx releases](https://github.com/thewh1teagle/kokoro-onnx/releases) into `~/.cache/kokoro/models/` and `~/.cache/kokoro/voices/` (or set `KOKORO_DIR`)
 
 Check it all with:
 
@@ -62,7 +62,7 @@ $ER research pieces/gemini8 "Gemini 8"              # facts.md: summary, primary
 $ER archive pieces/gemini8 "Gemini 8" --list        # free photos and film, licence-filtered
 $ER archive pieces/gemini8 --get 1,4,9              # download picks + media/credits.json
 # write the script in pieces/gemini8/voice/script.json, then:
-$ER voice pieces/gemini8                            # Kokoro voice + whisper.cpp word times
+$ER voice pieces/gemini8                            # Phonon voice + whisper.cpp word times
 # write pieces/gemini8/story.js (one scene per line), then:
 $ER still pieces/gemini8 late sheet.png --scale 0.2 --cols 10
 $ER check pieces/gemini8
@@ -99,10 +99,22 @@ See [SKILL.md](SKILL.md) for the whole kit, [references/breakdown.md](references
 - The example keeps `media/credits.json` but not the files. Run `event-reel archive examples/apollo13 --restore` after copying it to fetch them again.
 - If an event has no usable free media, the skill says so and you build the story from drawn stand-ins: 3D sets and a clipping card with a made-up masthead.
 
+## The voice
+
+The narrator is [Phonon](https://huggingface.co/gradium/phonon-31m-en), a small open voice model that runs on your own CPU. It reads English only. The model and its voices are Apache 2.0, so you can use them in paid work too.
+
+- `Miles`: drops low and comes back up. For stories, twists, how things work
+- `Preston` (the default here): low, steady, clear. For facts, numbers, news, documentary
+- `Juniper`: a warm woman's voice. For gentle and personal stories
+- `Sterling`: a showman. For old newsreels, ads
+- `Micah`: bright and quick. For light, funny videos
+
+Pick one with `--voice Preston`, or put `"voice": "Preston"` at the top of `voice/script.json`. The older Kokoro voices still work: name one (`--voice am_michael`) or add `--engine kokoro`. A script that already names a Kokoro voice keeps it. A line that isn't in English goes to Kokoro too, which reads it with English sounds.
+
 ## Tested on
 
 - Windows 11, Intel Iris Xe, Node 26: about 57 ms a frame on the GPU (ANGLE/D3D11). The 90 s example renders in about 3.5 minutes per format with 3 workers.
-- On Windows, if `python` doesn't have kokoro-onnx, point `KOKORO_PY` at one that does. Run the commands from PowerShell; Git Bash is not needed.
+- For the Kokoro voices on Windows: if `python` doesn't have kokoro-onnx, point `KOKORO_PY` at one that does. Run the commands from PowerShell; Git Bash is not needed.
 - macOS: Chromium uses Metal. Headless WebGL may fall back to software rendering, which is correct but slower. `doctor` tells you which one you got.
 - loc.gov sometimes answers scripts with a bot check. The search then skips it and says so; Wikimedia Commons mirrors many of its public-domain photos.
 

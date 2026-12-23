@@ -1,6 +1,6 @@
 ---
 name: "event-reel"
-description: "Make a narrated 3D re-telling of a real event (a near-disaster, a rescue, a first flight, a launch) with real archive photos and film dropped in as tilted prints, a live data pill with both unit systems, instrument close-ups, cutaways, a map flyover, hologram scenes and word-synced captions. It researches the event from primary sources, pulls public-domain and free-licence media from NASA, Wikimedia Commons, the Library of Congress, the US National Archives and the Internet Archive (with credits), voices the script with Kokoro, and renders 9:16 and 16:9 with three.js, whisper.cpp and ffmpeg. Free and local, no paid APIs or keys. Use when the user wants an event story video, a 'the day X almost went wrong' short, an aviation or space incident told in 3D, or this archive-plus-3D documentary style."
+description: "Make a narrated 3D re-telling of a real event (a near-disaster, a rescue, a first flight, a launch) with real archive photos and film dropped in as tilted prints, a live data pill with both unit systems, instrument close-ups, cutaways, a map flyover, hologram scenes and word-synced captions. It researches the event from primary sources, pulls public-domain and free-licence media from NASA, Wikimedia Commons, the Library of Congress, the US National Archives and the Internet Archive (with credits), voices the script with Phonon or Kokoro, and renders 9:16 and 16:9 with three.js, whisper.cpp and ffmpeg. Free and local, no paid APIs or keys. Use when the user wants an event story video, a 'the day X almost went wrong' short, an aviation or space incident told in 3D, or this archive-plus-3D documentary style."
 argument-hint: "[event] [9:16 | 16:9]"
 ---
 
@@ -11,7 +11,7 @@ You make 60-180 s videos that re-tell one real event. Most shots are small 3D se
 Everything runs through `bin/event-reel.mjs` in this skill folder. Call it `ER="node <this skill dir>/bin/event-reel.mjs"`. Pieces live in the user's project, e.g. `<project>/pieces/<name>/`. Read `references/breakdown.md` once (the genre's grammar) and look at `examples/apollo13/story.js` before writing a story.
 
 ## 0. Setup check
-`$ER doctor` checks Node, ffmpeg, Playwright + Chromium, three.js, whisper-cli + model, Kokoro, the archive APIs and whether WebGL runs on the GPU. On Windows set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python` on PATH doesn't.
+`$ER doctor` checks Node, ffmpeg, Playwright + Chromium, three.js, whisper-cli + model, the narrator, the archive APIs and whether WebGL runs on the GPU. No Phonon yet? `$ER voice --setup` installs it once (free, Python 3.9 or newer). The older Kokoro voices are optional: set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python` on PATH doesn't.
 
 ## 1. Research (facts first)
 - `$ER new <project>/pieces/<name>` copies the starter (`--from apollo13` copies the full example).
@@ -29,11 +29,14 @@ Everything runs through `bin/event-reel.mjs` in this skill folder. Call it `ER="
 ## 3. Script
 - Hook first: a question with the stakes and a number ("How do you get three men home from 200,000 miles away...?"). Then date and place, the one technical idea the story needs (explain it before it matters), the failure, each complication with a number, the turn, a real ending (what happened to the people, what changed).
 - Plain words, short sentences, about 2.6-3 words a second. 60-90 s is 160-230 words; 3 minutes is about 450.
-- Write digits in `text` (they show in the captions and the pill) and the spoken form in `say`. Fix names Kokoro mispronounces by rewording `say` ("Swygurt", "Luh-vell"); keep `text` exactly what is spoken.
+- Write digits in `text` (they show in the captions and the pill) and the spoken form in `say`. Fix names the narrator mispronounces by rewording `say` ("Swygurt", "Luh-vell"); keep `text` exactly what is spoken.
 - `voice/script.json`: `{ "lead": 0.3, "tail": 1.4, "lines": [{ "id": "hook", "text": "...", "say": "...", "after": 0.4, "speed": 1.0 }] }`. A line id can't be `voice`.
 
 ## 4. Voice + timing
-`$ER voice <piece> [--voice am_michael] [--speed 1.15]`: one Kokoro take per line, joined, then whisper.cpp times every word one line at a time. Aim for 95%+ words heard. Re-voice a line that reads faster than ~3.5 words a second at `"speed": 1.0` and redo it with `--only id1,id2`.
+`$ER voice <piece> [--voice Preston] [--speed 1.15]`: one take per line, joined, then whisper.cpp times every word one line at a time. Aim for 95%+ words heard. Re-voice a line that reads faster than ~3.5 words a second at `"speed": 1.0` and redo it with `--only id1,id2`.
+- **The narrator** is Phonon, a small voice model that runs on the CPU and reads English only. The default here is `Preston` at speed 1.15: steady and clear, like a documentary. Others: `Miles` (drops low and comes back up: stories, twists, how things work), `Juniper` (a warm woman's voice: gentle and personal stories), `Sterling` (a showman: old newsreels, ads), `Micah` (bright and quick: light, funny videos). Pick one with `--voice`, or put `"voice": "Juniper"` at the top of script.json; a line can have its own `"voice"` and `"speed"`.
+- **One line again:** `--only id1` keeps the voice of the lines around it, and `--seed 2` gives another reading. Put `"seed": 2` on that line in script.json to keep that reading when the whole script is read again.
+- **Kokoro** still reads when a script or `--voice` names a Kokoro voice (`am_michael`, `af_heart`, `bm_george` ...), with `--engine kokoro`, when a line isn't in English (Kokoro then reads it with English sounds), and when Phonon isn't installed.
 
 ## 5. Scenes
 Write `story.js` in the piece folder: `scenes.<line id> = (S) => { ... }`. Cut again inside a line with `split(lineId, word, n, newKey)`. Every shot needs a look, a subject that moves or changes, a moving camera, and (when a number is spoken) a pill.
