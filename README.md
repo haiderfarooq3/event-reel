@@ -127,3 +127,5 @@ Pick one with `--voice Preston`, or put `"voice": "Preston"` at the top of `voic
 ## License
 
 MIT. See [CREDITS.md](CREDITS.md) for the fonts, map data, NASA imagery and open source pieces it uses.
+
+Want one made for your product or channel instead? [Pick a style and say what it's for](https://haiderfarooq.dev/content?style=event-reel#start).
